@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Space for Shru ✨</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #ffeef2 0%, #e8dbff 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --primary-color: #ff6b8b;
+            --secondary-color: #9b51e0;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Floating Ambient Hearts Background --- */
+        .bg-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .bg-hearts span {
+            position: absolute;
+            display: block;
+            background: rgba(255, 107, 139, 0.15);
+            animation: moveHearts 15s linear infinite;
+            bottom: -100px;
+            border-radius: 50%;
+        }
+
+        @keyframes moveHearts {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-1200px) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 35px 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(255, 107, 139, 0.25);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            margin-top: 20px;
+            backdrop-filter: blur(12px);
+            border: 2px solid #ffffff;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 1;
+            animation: cardPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes cardPop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+            animation: titlePulse 2s infinite alternate;
+        }
+
+        @keyframes titlePulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.02); }
+        }
+
+        /* --- Disclaimer Screen --- */
+        .disclaimer-box {
+            animation: fadeIn 0.8s ease;
+        }
+
+        .disclaimer-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #555;
+            background: linear-gradient(180deg, #fff5f7 0%, #fbf5ff 100%);
+            padding: 22px;
+            border-radius: 18px;
+            border: 1px solid #ffe3e8;
+            margin-bottom: 25px;
+            text-align: left;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* --- Animation Stage --- */
+        .stage {
+            position: relative;
+            height: 160px;
+            background: linear-gradient(180deg, #fff0f5 0%, #f6ecff 100%);
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 2px dashed #ffb3c1;
+            box-shadow: inset 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .character {
+            position: absolute;
+            bottom: 25px;
+            font-size: 55px;
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+            user-select: none;
+            animation: characterIdle 3s ease-in-out infinite alternate;
+        }
+
+        #male-char { left: 10%; }
+        #female-char { right: 10%; animation-delay: 0.5s; }
+
+        @keyframes characterIdle {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-6px) scale(1.05); }
+        }
+
+        @keyframes heartBurst {
+            0% { transform: scale(0) translate(-50%, -50%); opacity: 0; }
+            50% { opacity: 1; transform: scale(1.4) translate(-35%, -40px); }
+            100% { transform: scale(1.8) translate(-30%, -100px); opacity: 0; }
+        }
+
+        .heart {
+            position: absolute;
+            left: 50%;
+            top: 40%;
+            transform: translate(-50%, -50%);
+            font-size: 45px;
+            display: none;
+            z-index: 10;
+        }
+
+        /* --- Particle Confetti Effect --- */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            opacity: 1;
+            z-index: 100;
+            animation: particleFall 1s ease-out forwards;
+        }
+
+        @keyframes particleFall {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+
+        /* --- Quiz Elements --- */
+        .story-container {
+            background: #f7f3ff;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 20px;
+            text-align: left;
+            display: none;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            0% { transform: translateX(15px); opacity: 0; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+
+        .story-line {
+            font-style: italic;
+            color: #6a5acd;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .question {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .btn {
+            background-color: white;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 14px 22px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 10px rgba(255, 107, 139, 0.1);
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #ff8da1 100%);
+            color: white;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.3);
+            border-color: transparent;
+        }
+
+        .btn-alt {
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+            box-shadow: 0 4px 10px rgba(155, 81, 224, 0.1);
+        }
+
+        .btn-alt:hover {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #b37fff 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(155, 81, 224, 0.3);
+            border-color: transparent;
+        }
+
+        .btn-small {
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            border-radius: 30px;
+            display: inline-block;
+            animation: bounceBtn 1s infinite alternate;
+        }
+
+        @keyframes bounceBtn {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-4px); }
+        }
+
+        .btn:active { transform: translateY(0); }
+        .hidden { display: none !important; }
+
+        .final-message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            animation: fadeIn 1.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Layer -->
+    <div class="bg-hearts" id="bg-layer"></div>
+
+    <div class="container">
+        <!-- 1. DISCLAIMER SCREEN -->
+        <div id="disclaimer-screen" class="disclaimer-box">
+            <h1>Hey Shru... Read This First! 🛑✨</h1>
+            <div class="disclaimer-text">
+                <p><strong>A Quick Disclaimer:</strong></p>
+                <p>Lately, whenever the memories of my ex hit me out of nowhere, it feels really heavy. But honestly, ever since you've been in my life, I don't feel like keeping it bottled up inside anymore. I just want to tell you exactly how I feel, word for word, as it happens.</p>
+                <p>I am making this tiny interactive space to share my pieces with you. I just really hope you don't get bored reading about my messy thoughts! 🥺👉👈</p>
+            </div>
+            <button class="btn btn-alt" onclick="startQuizWorkflow()">I'm ready, let's go! 🌟</button>
+        </div>
+
+        <!-- 2. MAIN QUIZ CONTENT -->
+        <div id="main-content" class="hidden">
+            <h1 id="title">The "How Well Do You Know Me" Challenge 🐾</h1>
+             
+            <!-- The Animal Stage -->
+            <div class="stage">
+                <div id="male-char" class="character">🐨</div> <!-- Cutie -->
+                <div id="female-char" class="character">🐰</div> <!-- Shru -->
+                <div id="love-heart" class="heart">💖</div>
+            </div>
+
+            <!-- Dynamic Story Container + Next Button -->
+            <div id="story-container-box" class="story-container">
+                <div id="story-box" class="story-line"></div>
+                <button class="btn btn-alt btn-small" onclick="proceedToNextQuestion()">Next Question ➡️</button>
+            </div>
+
+            <!-- Quiz Area -->
+            <div id="quiz-box">
+                <div id="question-text" class="question">Loading...</div>
+                <div id="options-box" class="options-grid"></div>
+            </div>
+
+            <!-- Success Screen -->
+            <div id="final-box" class="hidden final-message">
+                <h2>Yay! Total Score: 100% 🏆</h2>
+                <p>Look at them! Cutie 🐨 and Shru 🐰 are finally hugging! </p>
+                <p><strong>A sincere confession:</strong> Last night was really heavy for me. I randomly started remembering my ex and it felt so lonely... inside, I was even crying a bit. But ever since you've entered my life, you've become my safe place. Whenever I feel down, I just want to talk to you. And honestly? Right now, I just really, really want a tight hug from my best friend. </p>
+                <p style="font-size: 0.95rem; color: #ff6b8b; background: #fff0f3; padding: 12px; border-radius: 12px; border: 1px dashed #ffb3c1; margin-top: 15px;">
+                    <i>(P.S. I secretly love how protective you get, but stop stressing! No one is ever replacing you, you're already stuck with me for life. 😉✨)</i>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate Ambient Background Hearts
+        const bgLayer = document.getElementById('bg-layer');
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('span');
+            heart.innerText = ['❤️', '💖', '✨', '🌸'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = Math.random() * 15 + 12 + 'px';
+            heart.style.animationDelay = Math.random() * 8 + 's';
+            heart.style.animationDuration = Math.random() * 8 + 10 + 's';
+            bgLayer.appendChild(heart);
+        }
+
+        // Highly confusing, flirty, and psychological question map
+        const quizData = [
+            {
+                question: "What is my absolute favorite, mind-healing therapy when my mood is completely shattered?",
+                options: [
+                    "Listening to emotional slow-reverb playlists alone 🎧",
+                    "Teasing a certain dramatic bunny until she rolls her eyes into another dimension 🙄❤️",
+                    "Sleeping like a log for 14 hours straight",
+                    "Ordering overly spicy fast food to match the internal frustration"
+                ],
+                correct: 1, 
+                story: "📜 Part 1: Yesterday started off perfectly normal. Just the usual silly day where my favorite hobby was pestering you..."
+            },
+            {
+                question: "If a highly territorial girl gets mini heart-attacks of pure jealousy whenever I reply to someone else, who is she? 🔥",
+                options: [
+                    "A dangerous underground mafia boss",
+                    "Just an ordinary casual friend who doesn't care at all (Absolute Lie!)",
+                    "A cute, hyper-possessive Bestie named Shru who claims legal ownership of me 🐰✨",
+                    "An undercover stalker tracking my screen time"
+                ],
+                correct: 2,
+                story: "📜 Part 2: I secretly love how protective you are. But last night... something suddenly changed inside me out of nowhere."
+            },
+            {
+                question: "What annoying emotional ghost from the past rudely broke into my mind last night while I sat alone?",
+                options: [
+                    "A massive wave of heavy thoughts and unexpected flashbacks of my ex 😔",
+                    "A terrifying existential dread about my upcoming examinations",
+                    "Sudden, extreme guilt for missing my workout routine",
+                    "A strong, uncontrollable craving for midnight cold coffee"
+                ],
+                correct: 0, 
+                story: "📜 Part 3: Yeah... memories of my ex just hit me completely uninvited. It suddenly felt so suffocating."
+            },
+            {
+                question: "Before you stepped into my universe, what was my default, toxic way of handling intense sadness?",
+                options: [
+                    "Screaming out loud into my pillow until my throat hurt",
+                    "Distracting myself by scrolling mindlessly on social media until 4 AM",
+                    "Swallowing the pain down, sealing it away, and breaking silently entirely alone 🔒",
+                    "Calling random people to forcefully vent my frustration"
+                ],
+                correct: 2,
+                story: "📜 Part 4: Back then, I had no one. I used to just sit silently in my room and bottle everything up until it burned."
+            },
+            {
+                question: "What is your biggest, most magical superpower in my life since we became this close?",
+                options: [
+                    "Your lightning-fast typing speed during our late-night fights",
+                    "Your ability to eat an entire cheese pizza without gaining weight",
+                    "Becoming my ultimate safe house where I can strip away my fake smiles 🌸",
+                    "Your flawless accuracy in guessing exactly when my mood is ruined"
+                ],
+                correct: 2, 
+                story: "📜 Part 5: But ever since you came into my world, that lonely habit broke. You became the shield to my messy mind."
+            },
+            {
+                question: "What happens to your Cutie's stress levels the exact millisecond 'Shru' flashes on my phone?",
+                options: [
+                    "They instantly evaporate to 0% because you are my premium happy pill 💊✨",
+                    "They spike up because I know a lecture is coming!",
+                    "They stay completely normal because I am tough",
+                    "My phone software crashes under the heavy pressure"
+                ],
+                correct: 0,
+                story: "📜 Part 6: Yet last night was different. The memories felt so heavy that it caught me totally off guard."
+            },
+            {
+                question: "What did your seemingly unbothered, strong Cutie actually end up doing last night when the pressure maxed out?",
+                options: [
+                    "I aggressively uninstalled all the apps from my phone",
+                    "I broke down quietly and a couple of real, micro-tears actually leaked out 🥺",
+                    "I blasted heavy bass music to drown out my brain",
+                    "I force-slept to escape reality"
+                ],
+                correct: 1,
+                story: "📜 Part 7: I felt so weak and overwhelmed last night that I actually ended up crying a little bit in the dark."
+            },
+            {
+                question: "As those micro-tears were falling in the dark, what was the first cute wish my heart made?",
+                options: [
+                    "I wished my past could be completely wiped out by an alien attack",
+                    "I wished I could immediately teleport next to you and hide under your blanket 🐨❤️",
+                    "I wished I could just pack bags and travel to the mountains",
+                    "I wished for an immediate text message from an old friend"
+                ],
+                correct: 1,
+                story: "📜 Part 8: As those tears rolled down, my brain didn't look for distractions. It only wanted to see your text."
+            },
+            {
+                question: "Psychologically speaking, how long can my brain function properly without talking to you now?",
+                options: [
+                    "I can survive several weeks easily because I am a lone wolf",
+                    "Maximum 12 to 24 hours before my heart goes on a complete strike 🧠💥",
+                    "Exactly 3 days if I stay super busy with studies",
+                    "As long as I have high-speed internet to distract me"
+                ],
+                correct: 1,
+                story: "📜 Part 9: I realized that I don't want to swallow my pain alone anymore. I want to tell you every single thing."
+            },
+            {
+                question: "If you want to instantly cure my heavy chest right now, what prescription medicine must you provide?",
+                options: [
+                    "A massive box of premium imported chocolates",
+                    "A long, deep, super secure hug from my beautiful best friend 🐰❤️🐨",
+                    "A written promise that you will never tease me again",
+                    "A quiet drive around the city at midnight"
+                ],
+                correct: 1,
+                story: "📜 Part 10: Honestly, right now, my soul is just craving a warm, secure hug from you to melt the heavy feeling away."
+            },
+            {
+                question: "Why do I feel completely, shamelessly free to dump my worst, messy thoughts onto you?",
+                options: [
+                    "Because I know you have no other choice but to tolerate me",
+                    "Because you read my repetitive rants with pure love and never get bored 🥺👉👈",
+                    "Because I love seeing you get frustrated trying to fix me",
+                    "Because you always threaten to fight me if I stay quiet"
+                ],
+                correct: 1,
+                story: "📜 Part 11: You listen to my repetitive, broken thoughts without a single hint of boredom, and that is a true blessing."
+            },
+            {
+                question: "What is your official, legally binding lifetime priority assignment in my world?",
+                options: [
+                    "To manage my chaotic daily schedule and waking hours",
+                    "To stop suspecting minor background characters and accept you are the absolute main Soan papdi 👑✨",
+                    "To help me solve data science assignments without complaining",
+                    "To treat me to unlimited food whenever my mood swings occur"
+                ],
+                correct: 1, 
+                story: "📜 Part 12: So please stop looking at other girls with an insecure eye. You are the absolute owner of my heart and the only Baydi of my life.."
+            },
+            {
+                question: "If someone asks me who my constant gravity anchor is in this messy universe, what is my answer?",
+                options: [
+                    "My target academic goals and ambitions",
+                    "My ultimate midnight music playlist",
+                    "This gorgeous, dramatic girl named Shruti who handles all my phases like a pro 🌸",
+                    "My favorite corner pillow that never talks back"
+                ],
+                correct: 2,
+                story: "📜 Part 13: You are the anchor that keeps my floating heart grounded whenever the past tries to pull me backward."
+            },
+            {
+                question: "What is the unbreakable soul-contract signed between Cutie 🐨 and Shru 🐰?",
+                options: [
+                    "To fight like Tom & Jerry until we become old grandparents",
+                    "To never reply late to each other under any circumstances",
+                    "To share every single tear, crazy laugh, and deep secret together forever 🤞❤️",
+                    "To keep our personal lives completely hidden from each other"
+                ],
+                correct: 2, 
+                story: "📜 Part 14: Our bond is signed in ink. Through every single memory, good or bad, we are sticking together."
+            },
+            {
+                question: "What am I most addicted to?",
+                options: [
+                    "Talking to Shru 💕",
+                    "Annoying Shru 😈",
+                    "Getting attention from Shru 🥺",
+                    "All of the above 🤭"
+                ],
+                correct: 3,
+                story: "📜 Part 15: Let's be real... checking my phone for your updates is basically a subconscious muscle reflex at this point."
+            },
+            {
+                question: "Final Challenge! Are you ready to claim your ultimate prize and make your Cutie smile?",
+                options: [
+                    "No, I want to re-read the questions to be safe",
+                    "YES! Bring my Cutie closer and give me that tight hug! 🥰🎉",
+                    "Let me think about it for a minute",
+                    "I want to close the game"
+                ],
+                correct: 1,
+                story: "📜 Part 16: You did it! You unlocked all my hidden thoughts. Now look up at the screen..."
+            }
+        ];
+
+        const wrongAlerts = [
+            "Wrong answer! 😋 Is your jealousy blurring your vision, Shru? Try again! 💕",
+            "Aiyoo! Wrong choice! Don't make me revoke your bestie license. Try again! 👀✨",
+            "Wrong! Your inner possessive monster is clicking the wrong options. Try again! 😉🔥",
+            "Opps! Incorrect! Go back and select the option that radiates true Shru energy! 🐰",
+            "Error 404: Correct answer missing in your brain. Focus on your Cutie! 🧠❤️"
+        ];
+
+        let currentQuestion = 0;
+        const totalQuestions = quizData.length;
+
+        const maleChar = document.getElementById('male-char');
+        const femaleChar = document.getElementById('female-char');
+        const loveHeart = document.getElementById('love-heart');
+        const questionText = document.getElementById('question-text');
+        const optionsBox = document.getElementById('options-box');
+        const storyContainerBox = document.getElementById('story-container-box');
+        const storyBox = document.getElementById('story-box');
+        const quizBox = document.getElementById('quiz-box');
+        const finalBox = document.getElementById('final-box');
+        const titleText = document.getElementById('title');
+
+        function startQuizWorkflow() {
+            document.getElementById('disclaimer-screen').classList.add('hidden');
+            document.getElementById('main-content').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            storyContainerBox.style.display = "none";
+            quizBox.classList.remove('hidden');
+
+            if (currentQuestion < totalQuestions) {
+                let currentData = quizData[currentQuestion];
+                questionText.innerText = `Q${currentQuestion + 1}: ${currentData.question}`;
+                optionsBox.innerHTML = "";
+
+                currentData.options.forEach((option, index) => {
+                    const button = document.createElement('button');
+                    button.innerText = option;
+                    button.classList.add('btn');
+                    if(index % 2 !== 0) button.classList.add('btn-alt');
+                    
+                    button.onclick = (e) => checkAnswer(index, e);
+                    optionsBox.appendChild(button);
+                });
+            } else {
+                endQuiz();
+            }
+        }
+
+        function checkAnswer(selectedIndex, event) {
+            let currentData = quizData[currentQuestion];
+            
+            if (selectedIndex === currentData.correct) {
+                // Trigger dynamic confetti burst effect
+                createConfettiBurst(event.clientX, event.clientY);
+
+                quizBox.classList.add('hidden');
+                storyContainerBox.style.display = "block";
+                storyBox.innerText = currentData.story;
+                
+                currentQuestion++;
+                
+                // Moves the bunny incrementally towards the koala over the updated total steps
+                let progressPercent = (currentQuestion / totalQuestions) * 55; 
+                femaleChar.style.right = (10 + progressPercent) + "%";
+            } else {
+                const randomMessage = wrongAlerts[Math.floor(Math.random() * wrongAlerts.length)];
+                alert(randomMessage);
+            }
+        }
+
+        function createConfettiBurst(x, y) {
+            const emojis = ['🎉', '✨', '💖', '🌸', '🐰', '🐨'];
+            for (let i = 0; i < 12; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                
+                // Random direction angles
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 80 + 40;
+                particle.style.setProperty('--x', Math.cos(angle) * velocity + 'px');
+                particle.style.setProperty('--y', Math.sin(angle) * velocity + 'px');
+                
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        function proceedToNextQuestion() {
+            loadQuestion();
+        }
+
+        function endQuiz() {
+            quizBox.classList.add('hidden');
+            storyContainerBox.style.display = "none";
+            titleText.innerText = "Hugs Unlocked! 🌸";
+            
+            // Lock them into a tight hug in the center
+            femaleChar.style.right = "42%";
+            maleChar.style.left = "42%";
+            
+            // Stop standard bobbing floating animation for the final hug
+            maleChar.style.animation = "none";
+            femaleChar.style.animation = "none";
+
+            setTimeout(() => {
+                loveHeart.style.display = "block";
+                loveHeart.style.animation = "heartBurst 1.5s ease infinite";
+                finalBox.classList.remove('hidden');
+            }, 800);
+        }
+    </script>
+</body>
+</html>
